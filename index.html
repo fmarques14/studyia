@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyIA – Assistente Inteligente de Estudos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>StudyIA <span class="tag">IA Acadêmica</span></h1>
+  <p>Envie uma foto do caderno/livro ou cole um texto e receba resumo, conceitos, perguntas e narração.</p>
+</header>
+<main>
+  <div class="notice" role="note">
+    ⚠️ <strong>Conteúdo gerado por IA</strong> e pode conter imprecisões ou "alucinações". Revise com o material original e com seu professor. Uso restrito a conteúdo acadêmico; não insira dados pessoais ou sensíveis.
+  </div>
+
+  <section class="card">
+    <h2>1. Configuração</h2>
+    <label>Chave da API Gemini (não é salva; fica só na memória da página)
+      <input id="key" type="password" autocomplete="off" placeholder="Cole sua chave aqui">
+    </label>
+    <details><summary>Modelos (editável)</summary>
+      <label>Texto <input id="mText" value="gemini-3.5-flash-lite"></label>
+      <label>Visão (imagem) <input id="mVis" value="gemini-3.5-flash-lite"></label>
+      <label>Áudio (TTS) <input id="mTts" value="gemini-3.1-flash-tts-preview"></label>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>2. Conteúdo</h2>
+    <label>📷 Foto de caderno, livro ou slide (opcional, até 4 MB)
+      <input id="file" type="file" accept="image/*">
+    </label>
+    <img id="preview" alt="Prévia da imagem enviada" hidden style="max-height:160px">
+    <label>Ou cole o texto (obrigatório se não enviar foto)</label>
+    <textarea id="txt" rows="8" maxlength="8000" placeholder="Cole aqui o texto de aula, artigo ou capítulo..."></textarea>
+    <label class="check"><input type="checkbox" id="ack"> Entendo que o resultado é gerado por IA e preciso revisá-lo antes de usá-lo para estudar.</label>
+    <div class="row">
+      <button id="go">Analisar conteúdo →</button>
+      <button id="clear" class="ghost">Limpar</button>
+    </div>
+    <p id="msg" class="err" role="alert"></p>
+  </section>
+
+  <section class="card" id="out" hidden>
+    <h2>Resultado</h2>
+    <div class="svc"><h3>🖼️ Serviço 1 – Visão (análise de imagem)</h3><p id="s1" class="status"></p><div id="visOut"></div></div>
+    <div class="svc"><h3>📝 Serviço 2 – Texto (LLM)</h3><p id="s2" class="status"></p><div id="textOut"></div></div>
+    <div class="svc"><h3>🔊 Serviço 3 – Áudio (narração)</h3><p id="s3" class="status"></p><div id="audOut"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Histórico da sessão</h2>
+    <p class="hint">Fica apenas na memória do navegador e some ao recarregar a página.</p>
+    <ul id="hist"></ul>
+  </section>
+</main>
+<footer>Protótipo acadêmico. Escopo: resumir e revisar conteúdo de estudo. Não use para decisões médicas, jurídicas ou avaliações oficiais.</footer>
+<script src="script.js"></script>
+</body>
+</html>
